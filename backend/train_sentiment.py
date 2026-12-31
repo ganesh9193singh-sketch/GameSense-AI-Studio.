@@ -1,143 +1,165 @@
-"""
-Train and export the GameSense AI sentiment pipeline using ONLY the three
-labeled splits (train.csv, validation.csv, test.csv).
+"""Train and export the GameSense AI sentiment pipeline.
 
-IMPORTANT:
-- anonymous_reviews.csv is mostly a copy of these splits and is NEVER used here.
-- Catalogue ID is NOT Steam app_id. Never join by ID.
+Uses only the labelled train, validation and test splits. The anonymous review
+corpus is deliberately excluded. Run from the repository root:
 
-Run from project root:
     python backend/train_sentiment.py
+
+If the CSVs are stored elsewhere:
+
+    python backend/train_sentiment.py --data-dir /path/to/source_csv_folder
 """
-from pathlib import Path
+from __future__ import annotations
+
+import argparse
 import json
+from pathlib import Path
+
 import joblib
 import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    accuracy_score,
-    confusion_matrix,
-    f1_score,
-    precision_score,
-    recall_score,
+    accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
 )
 from sklearn.naive_bayes import ComplementNB
 from sklearn.pipeline import Pipeline, make_union
 from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "Lightweight_Transformer_Based_Sentiment_Analysis_o"
-if not (DATA_DIR / "train.csv").exists():
-    DATA_DIR = DATA_DIR / "Lightweight_Transformer_Based_Sentiment_Analysis_o"
-
+DEFAULT_DATA_DIR = ROOT / "Lightweight_Transformer_Based_Sentiment_Analysis_o"
 MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
-MODELS_DIR.mkdir(parents=True, exist_ok=True)
-REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def parse_recommended(value: object) -> bool:
+    """Parse CSV booleans safely; bool('False') would incorrectly be True."""
+    if isinstance(value, bool):
+        return value
+    if pd.isna(value):
+        raise ValueError("recommended contains a missing value")
+    normalized = str(value).strip().lower()
+    if normalized in {"true", "1", "yes", "y"}:
+        return True
+    if normalized in {"false", "0", "no", "n"}:
+        return False
+    raise ValueError(f"Unrecognized recommended value: {value!r}")
 
 
 def make_features():
     return make_union(
-        TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True),
+        TfidfVectorizer(
+            analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True
+        ),
         TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
     )
 
 
-def load_split(name: str) -> pd.DataFrame:
-    df = pd.read_csv(DATA_DIR / f"{name}.csv")
+def load_split(data_dir: Path, name: str) -> pd.DataFrame:
+    path = data_dir / f"{name}.csv"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing {path}. Put train.csv, validation.csv and test.csv in this folder, "
+            "or pass the folder with --data-dir."
+        )
+    df = pd.read_csv(path)
+    required = {"review_text", "recommended"}
+    missing = required.difference(df.columns)
+    if missing:
+        raise ValueError(f"{path.name} is missing required columns: {sorted(missing)}")
+
     df = df.dropna(subset=["review_text", "recommended"]).copy()
     df["review_text"] = df["review_text"].astype(str).str.strip()
-    df["recommended"] = df["recommended"].astype(bool)
-    df = df[df["review_text"].str.len() > 0].reset_index(drop=True)
-    return df
+    df = df[df["review_text"].ne("")].copy()
+    try:
+        df["recommended"] = df["recommended"].map(parse_recommended)
+    except ValueError as exc:
+        raise ValueError(f"Invalid label in {path.name}: {exc}") from exc
+    if df["recommended"].nunique() != 2:
+        raise ValueError(f"{path.name} must contain both True and False labels.")
+    return df.reset_index(drop=True)
+
+
+def evaluate(y_true, y_pred):
+    return {
+        "macro_f1": round(float(f1_score(y_true, y_pred, average="macro")), 3),
+        "accuracy": round(float(accuracy_score(y_true, y_pred)), 3),
+        "precision_neg": round(float(precision_score(y_true, y_pred, pos_label=False, zero_division=0)), 3),
+        "recall_neg": round(float(recall_score(y_true, y_pred, pos_label=False, zero_division=0)), 3),
+        "precision_pos": round(float(precision_score(y_true, y_pred, pos_label=True, zero_division=0)), 3),
+        "recall_pos": round(float(recall_score(y_true, y_pred, pos_label=True, zero_division=0)), 3),
+    }
 
 
 def main():
-    print("Loading labeled splits (excluding anonymous_reviews.csv)...")
-    train = load_split("train")
-    validation = load_split("validation")
-    test = load_split("test")
-    print(f"Loaded: train={len(train)}, validation={len(validation)}, test={len(test)}")
+    parser = argparse.ArgumentParser(description="Train the GameSense AI sentiment model.")
+    parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    args = parser.parse_args()
+    data_dir = args.data_dir.expanduser().resolve()
 
-    X_train, y_train = train["review_text"], train["recommended"]
-    X_val, y_val = validation["review_text"], validation["recommended"]
-    X_test, y_test = test["review_text"], test["recommended"]
+    print(f"Loading labelled splits from: {data_dir}")
+    train = load_split(data_dir, "train")
+    validation = load_split(data_dir, "validation")
+    test = load_split(data_dir, "test")
+    print(f"Rows: train={len(train)}, validation={len(validation)}, test={len(test)}")
+    print("The anonymous_reviews.csv corpus is not used.")
 
     candidates = {
         "Majority baseline": DummyClassifier(strategy="most_frequent"),
         "Complement Naive Bayes": ComplementNB(alpha=0.1),
         "Linear SVM": LinearSVC(class_weight="balanced", C=0.3),
-        "Logistic Regression": LogisticRegression(class_weight="balanced", C=10, max_iter=3000),
+        "Logistic Regression": LogisticRegression(
+            class_weight="balanced", C=10, max_iter=3000
+        ),
     }
 
     comparison = []
     trained_models = {}
-
-    for name, clf in candidates.items():
+    for name, classifier in candidates.items():
         print(f"Training {name}...")
-        pipe = Pipeline([("features", make_features()), ("clf", clf)])
-        pipe.fit(X_train, y_train)
-        val_pred = pipe.predict(X_val)
-        test_pred = pipe.predict(X_test)
-        trained_models[name] = pipe
-        comparison.append(
-            {
-                "model": name,
-                "val_macro_f1": round(float(f1_score(y_val, val_pred, average="macro")), 3),
-                "val_accuracy": round(float(accuracy_score(y_val, val_pred)), 3),
-                "val_f1_negative": round(float(f1_score(y_val, val_pred, pos_label=False, zero_division=0)), 3),
-                "test_macro_f1": round(float(f1_score(y_test, test_pred, average="macro")), 3),
-                "test_accuracy": round(float(accuracy_score(y_test, test_pred)), 3),
-                "gives_probabilities": name in ("Logistic Regression", "Complement Naive Bayes"),
-                "chosen": name == "Logistic Regression",
-            }
-        )
+        pipeline = Pipeline([("features", make_features()), ("clf", classifier)])
+        pipeline.fit(train["review_text"], train["recommended"])
+        validation_predictions = pipeline.predict(validation["review_text"])
+        comparison.append({
+            "model": name,
+            "validation": evaluate(validation["recommended"], validation_predictions),
+            "selected": name == "Logistic Regression",
+        })
+        trained_models[name] = pipeline
 
-    best_model = trained_models["Logistic Regression"]
-    val_pred = best_model.predict(X_val)
-    test_pred = best_model.predict(X_test)
+    # Logistic Regression remains the selected probability-capable project model.
+    selected_model = trained_models["Logistic Regression"]
+    validation_predictions = selected_model.predict(validation["review_text"])
+    test_predictions = selected_model.predict(test["review_text"])
+    matrix = confusion_matrix(test["recommended"], test_predictions, labels=[False, True])
 
-    cm = confusion_matrix(y_test, test_pred, labels=[False, True])
     metrics = {
-        "model_name": "TF-IDF (word 1-2 + char_wb 2-5) + Logistic Regression (C=10, class_weight='balanced')",
+        "model_name": "Word TF-IDF (1-2) + char_wb TF-IDF (2-5) + Logistic Regression (C=10, balanced)",
         "splits": {"train": len(train), "validation": len(validation), "test": len(test)},
         "anonymous_excluded": True,
-        "validation": {
-            "macro_f1": round(float(f1_score(y_val, val_pred, average="macro")), 3),
-            "accuracy": round(float(accuracy_score(y_val, val_pred)), 3),
-            "precision_neg": round(float(precision_score(y_val, val_pred, pos_label=False, zero_division=0)), 3),
-            "recall_neg": round(float(recall_score(y_val, val_pred, pos_label=False, zero_division=0)), 3),
-            "precision_pos": round(float(precision_score(y_val, val_pred, pos_label=True, zero_division=0)), 3),
-            "recall_pos": round(float(recall_score(y_val, val_pred, pos_label=True, zero_division=0)), 3),
-        },
-        "test": {
-            "macro_f1": round(float(f1_score(y_test, test_pred, average="macro")), 3),
-            "accuracy": round(float(accuracy_score(y_test, test_pred)), 3),
-            "precision_neg": round(float(precision_score(y_test, test_pred, pos_label=False, zero_division=0)), 3),
-            "recall_neg": round(float(recall_score(y_test, test_pred, pos_label=False, zero_division=0)), 3),
-            "precision_pos": round(float(precision_score(y_test, test_pred, pos_label=True, zero_division=0)), 3),
-            "recall_pos": round(float(recall_score(y_test, test_pred, pos_label=True, zero_division=0)), 3),
-        },
+        "validation": evaluate(validation["recommended"], validation_predictions),
+        "test": evaluate(test["recommended"], test_predictions),
         "confusion_matrix": {
             "labels": ["Not recommended", "Recommended"],
-            "matrix": [[int(cm[0][0]), int(cm[0][1])], [int(cm[1][0]), int(cm[1][1])]],
+            "matrix": matrix.astype(int).tolist(),
         },
         "comparison": comparison,
     }
 
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     model_path = MODELS_DIR / "sentiment_pipeline.joblib"
     metrics_path = REPORTS_DIR / "model_metrics.json"
-    joblib.dump(best_model, model_path)
+    joblib.dump(selected_model, model_path)
     metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
-    print(f"Saved model -> {model_path}")
-    print(f"Saved metrics -> {metrics_path}")
+    print(f"Saved model: {model_path}")
+    print(f"Saved metrics: {metrics_path}")
     print(
-        f"Validation macro-F1: {metrics['validation']['macro_f1']} | "
-        f"Test macro-F1: {metrics['test']['macro_f1']} | "
-        f"Test accuracy: {metrics['test']['accuracy']}"
+        f"Validation macro-F1={metrics['validation']['macro_f1']} | "
+        f"Test macro-F1={metrics['test']['macro_f1']} | "
+        f"Test accuracy={metrics['test']['accuracy']}"
     )
 
 
