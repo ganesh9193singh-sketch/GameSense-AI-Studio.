@@ -13,6 +13,7 @@ venv/
 # Generated ML artifacts
 models/*.joblib
 reports/*.json
+!reports/model_metrics.json
 
 # Local datasets (keep source data outside Git)
 data/raw/
