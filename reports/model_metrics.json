@@ -1,0 +1,31 @@
+{
+  "model_name": "Word TF-IDF (1-2) + char_wb TF-IDF (2-5) + Logistic Regression (C=10, balanced)",
+  "splits": {"train": 7980, "validation": 1710, "test": 1710},
+  "anonymous_excluded": true,
+  "validation": {
+    "macro_f1": 0.837,
+    "accuracy": 0.924,
+    "precision_neg": 0.744,
+    "recall_neg": 0.695,
+    "precision_pos": 0.951,
+    "recall_pos": 0.961
+  },
+  "test": {
+    "macro_f1": 0.835,
+    "accuracy": 0.916,
+    "precision_neg": 0.676,
+    "recall_neg": 0.77,
+    "precision_pos": 0.962,
+    "recall_pos": 0.94
+  },
+  "confusion_matrix": {
+    "labels": ["Not recommended", "Recommended"],
+    "matrix": [[184, 55], [88, 1383]]
+  },
+  "comparison": [
+    {"model": "Majority baseline", "validation": {"macro_f1": 0.462, "accuracy": 0.86, "precision_neg": 0.0, "recall_neg": 0.0, "precision_pos": 0.86, "recall_pos": 1.0}, "selected": false},
+    {"model": "Complement Naive Bayes", "validation": {"macro_f1": 0.795, "accuracy": 0.895, "precision_neg": 0.609, "recall_neg": 0.699, "precision_pos": 0.95, "recall_pos": 0.927}, "selected": false},
+    {"model": "Linear SVM", "validation": {"macro_f1": 0.831, "accuracy": 0.92, "precision_neg": 0.72, "recall_neg": 0.699, "precision_pos": 0.951, "recall_pos": 0.956}, "selected": false},
+    {"model": "Logistic Regression", "validation": {"macro_f1": 0.837, "accuracy": 0.924, "precision_neg": 0.744, "recall_neg": 0.695, "precision_pos": 0.951, "recall_pos": 0.961}, "selected": true}
+  ]
+}
