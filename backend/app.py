@@ -1,7 +1,9 @@
 """
-GameSense AI Studio — FastAPI Backend
-Serves TF-IDF (words 1-2 + char_wb 2-5) + Logistic Regression (C=10, balanced)
-with "Unsure" detection near 50% and "Why this result" token explanations.
+GameSense AI Studio — FastAPI backend.
+
+Loads the locally trained TF-IDF + Logistic Regression pipeline created by
+backend/train_sentiment.py. The frontend is currently in demo mode and is not
+yet connected to these endpoints.
 """
 from pathlib import Path
 import json
@@ -9,7 +11,6 @@ import os
 from typing import Optional
 
 import joblib
-import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "models" / "sentiment_pipeline.joblib"
 METRICS_PATH = ROOT / "reports" / "model_metrics.json"
 
-app = FastAPI(title="GameSense AI Studio API", version="2.0.0")
+app = FastAPI(title="GameSense AI Studio API", version="2.1.0")
 
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
@@ -39,8 +40,7 @@ app.add_middleware(
 
 sentiment_model = None
 model_load_error: Optional[str] = None
-
-if MODEL_PATH.exists():
+if MODEL_PATH.is_file():
     try:
         sentiment_model = joblib.load(MODEL_PATH)
     except Exception as exc:
@@ -48,36 +48,37 @@ if MODEL_PATH.exists():
 
 
 class ReviewRequest(BaseModel):
-    text: str = Field(..., description="Player review text to classify")
+    text: str = Field(..., min_length=1, max_length=20000)
 
 
 def explain_prediction(model, text: str, limit: int = 8):
-    """Extract top readable terms pushing the Logistic Regression score positive or negative."""
+    """Return the strongest positive and negative weighted review terms."""
     try:
         features = model.named_steps["features"]
-        clf = model.named_steps["clf"]
-        vec = features.transform([text])
-        coefs = clf.coef_[0]
+        classifier = model.named_steps["clf"]
+        vector = features.transform([text])
+        coefficients = classifier.coef_[0]
         feature_names = features.get_feature_names_out()
 
-        nz = vec.nonzero()[1]
-        grouped = {}
-        for idx in nz:
-            raw_name = feature_names[idx]
-            term = raw_name.split("__", 1)[-1].strip()
+        contributions = {}
+        for index in vector.nonzero()[1]:
+            name = feature_names[index]
+            term = name.split("__", 1)[-1].strip()
             if len(term) < 3:
                 continue
-            contribution = float(vec[0, idx] * coefs[idx])
-            grouped[term] = grouped.get(term, 0.0) + contribution
+            weight = float(vector[0, index] * coefficients[index])
+            contributions[term] = contributions.get(term, 0.0) + weight
 
         positive = sorted(
-            [{"term": k, "weight": round(v, 3)} for k, v in grouped.items() if v > 0],
-            key=lambda x: x["weight"],
+            ({"term": term, "weight": round(weight, 3)}
+             for term, weight in contributions.items() if weight > 0),
+            key=lambda item: item["weight"],
             reverse=True,
         )[:limit]
         negative = sorted(
-            [{"term": k, "weight": round(v, 3)} for k, v in grouped.items() if v < 0],
-            key=lambda x: x["weight"],
+            ({"term": term, "weight": round(weight, 3)}
+             for term, weight in contributions.items() if weight < 0),
+            key=lambda item: item["weight"],
         )[:limit]
         return {"positive": positive, "negative": negative}
     except Exception:
@@ -89,63 +90,69 @@ def health():
     return {
         "status": "ok",
         "model_loaded": sentiment_model is not None,
-        "model_path_exists": MODEL_PATH.exists(),
+        "model_path_exists": MODEL_PATH.is_file(),
         "model_load_error": model_load_error,
-        "metrics_available": METRICS_PATH.exists(),
+        "metrics_available": METRICS_PATH.is_file(),
     }
 
 
 @app.get("/api/model/metrics")
 def get_model_metrics():
-    if not METRICS_PATH.exists():
+    if not METRICS_PATH.is_file():
         return {
             "available": False,
-            "model_name": "TF-IDF (words 1-2 + char 2-5) + Logistic Regression (C=10, balanced)",
-            "validation_macro_f1": 0.837,
-            "test_macro_f1": 0.835,
-            "test_accuracy": 0.916,
+            "message": "Metrics are unavailable. Run backend/train_sentiment.py first.",
         }
-    data = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-    data["available"] = True
-    return data
+    try:
+        metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=500, detail="Could not read model metrics.") from exc
+    metrics["available"] = True
+    return metrics
 
 
 @app.post("/api/sentiment/analyze")
 def analyze_sentiment(payload: ReviewRequest):
-    text = (payload.text or "").strip()
-    if not text:
-        raise HTTPException(status_code=400, detail="Review text cannot be empty.")
-    if len(text) < 4:
+    review = payload.text.strip()
+    if len(review) < 4:
         raise HTTPException(status_code=400, detail="Please enter at least 4 characters.")
 
     if sentiment_model is None:
         raise HTTPException(
             status_code=503,
-            detail="Trained sentiment model is not loaded yet. Run backend/train_sentiment.py first.",
+            detail="Trained model is not loaded. Run backend/train_sentiment.py first.",
         )
 
-    probs = sentiment_model.predict_proba([text])[0]
+    probabilities = sentiment_model.predict_proba([review])[0]
     classes = list(sentiment_model.classes_)
-    pos_idx = classes.index(True) if True in classes else 1
-    neg_idx = classes.index(False) if False in classes else 0
+    try:
+        positive_index = classes.index(True)
+        negative_index = classes.index(False)
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail="Model labels are not Boolean.") from exc
 
-    prob_pos = float(probs[pos_idx])
-    prob_neg = float(probs[neg_idx])
-    is_unsure = 0.40 <= prob_pos <= 0.60
-    prediction = "Unsure" if is_unsure else ("Positive" if prob_pos >= prob_neg else "Negative")
-    confidence = max(prob_pos, prob_neg)
+    positive_probability = float(probabilities[positive_index])
+    negative_probability = float(probabilities[negative_index])
+    prediction = (
+        "Unsure"
+        if 0.40 <= positive_probability <= 0.60
+        else ("Positive" if positive_probability > negative_probability else "Negative")
+    )
 
     return {
         "is_demo": False,
         "prediction": prediction,
-        "recommended": prob_pos >= prob_neg,
-        "confidence": round(confidence * 100, 1),
+        "recommended": positive_probability > negative_probability,
+        "confidence": round(max(positive_probability, negative_probability) * 100, 1),
         "probabilities": {
-            "positive": round(prob_pos * 100, 1),
-            "negative": round(prob_neg * 100, 1),
+            "positive": round(positive_probability * 100, 1),
+            "negative": round(negative_probability * 100, 1),
         },
-        "why": explain_prediction(sentiment_model, text),
-        "model_name": "TF-IDF (words 1-2 + char_wb 2-5) + Logistic Regression (C=10, balanced)",
-        "warning": "Short review — prediction confidence may be lower." if len(text.split()) < 3 else None,
+        "why": explain_prediction(sentiment_model, review),
+        "model_name": "Word TF-IDF (1-2) + char_wb TF-IDF (2-5) + Logistic Regression",
+        "warning": (
+            "Short review — prediction confidence may be lower."
+            if len(review.split()) < 3 else None
+        ),
     }
 }
