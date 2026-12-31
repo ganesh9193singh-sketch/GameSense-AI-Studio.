@@ -1,22 +1,39 @@
 # GameSense AI API
 
-FastAPI backend source for the GameSense AI sentiment-analysis workflow.
+FastAPI backend for the GameSense AI sentiment model.
 
 ## Setup
 
-From the repository root, create a Python virtual environment and install dependencies:
+From the repository root:
 
 ```bash
 python -m venv .venv
 ```
 
-Windows PowerShell:
+Activate the environment, then install dependencies:
 
-```powershell
-.venv\\Scripts\\Activate.ps1
+```bash
 pip install -r backend/requirements.txt
 uvicorn backend.app:app --reload
 ```
+
+## Train the model
+
+The training script can read either the combined project CSV or the three labelled source split files.
+
+With the combined CSV in `data/processed/GameSense_AI_Combined.csv`:
+
+```bash
+python backend/train_sentiment.py
+```
+
+With separate train, validation and test files:
+
+```bash
+python backend/train_sentiment.py --data-dir path/to/source_csv_folder
+```
+
+The script excludes the anonymous review partition, writes `models/sentiment_pipeline.joblib`, and saves evaluation results to `reports/model_metrics.json`.
 
 ## Endpoints
 
@@ -24,6 +41,4 @@ uvicorn backend.app:app --reload
 - `GET /api/model/metrics`
 - `POST /api/sentiment/analyze`
 
-The API loads `models/sentiment_pipeline.joblib` when available. The trained model artifact is not included in this repository. Run the training script after placing the labelled review CSV files in its expected local dataset directory.
-
-The current frontend Review Analyzer uses a separate local demo function and is not yet connected to this API.
+The frontend Review Analyzer currently uses a client-side demonstration function and is not yet connected to this API.
