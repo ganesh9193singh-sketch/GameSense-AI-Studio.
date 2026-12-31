@@ -28,7 +28,7 @@ from sklearn.pipeline import Pipeline, make_union
 from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DATA_DIR = ROOT / "Lightweight_Transformer_Based_Sentiment_Analysis_o"
+DEFAULT_DATA_DIR = ROOT / "data" / "processed"
 MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
 
@@ -56,28 +56,32 @@ def make_features():
     )
 
 
-def load_split(data_dir: Path, name: str) -> pd.DataFrame:
+def load_split(data_dir: Path, name: str, combined: pd.DataFrame | None = None) -> pd.DataFrame:
     path = data_dir / f"{name}.csv"
-    if not path.is_file():
+    if path.is_file():
+        df = pd.read_csv(path)
+    elif combined is not None:
+        if "source_dataset" not in combined.columns:
+            raise ValueError("Combined CSV must contain a source_dataset column.")
+        df = combined.loc[combined["source_dataset"].eq(name)].copy()
+    else:
         raise FileNotFoundError(
-            f"Missing {path}. Put train.csv, validation.csv and test.csv in this folder, "
-            "or pass the folder with --data-dir."
+            f"Missing {path}. Provide the split CSV files or GameSense_AI_Combined.csv "
+            "in this folder, or pass the folder with --data-dir."
         )
-    df = pd.read_csv(path)
     required = {"review_text", "recommended"}
     missing = required.difference(df.columns)
     if missing:
-        raise ValueError(f"{path.name} is missing required columns: {sorted(missing)}")
-
+        raise ValueError(f"{name}.csv is missing required columns: {sorted(missing)}")
     df = df.dropna(subset=["review_text", "recommended"]).copy()
     df["review_text"] = df["review_text"].astype(str).str.strip()
     df = df[df["review_text"].ne("")].copy()
     try:
         df["recommended"] = df["recommended"].map(parse_recommended)
     except ValueError as exc:
-        raise ValueError(f"Invalid label in {path.name}: {exc}") from exc
+        raise ValueError(f"Invalid label in {name}: {exc}") from exc
     if df["recommended"].nunique() != 2:
-        raise ValueError(f"{path.name} must contain both True and False labels.")
+        raise ValueError(f"{name} must contain both True and False labels.")
     return df.reset_index(drop=True)
 
 
@@ -99,9 +103,13 @@ def main():
     data_dir = args.data_dir.expanduser().resolve()
 
     print(f"Loading labelled splits from: {data_dir}")
-    train = load_split(data_dir, "train")
-    validation = load_split(data_dir, "validation")
-    test = load_split(data_dir, "test")
+    combined_path = data_dir / "GameSense_AI_Combined.csv"
+    if not combined_path.is_file():
+        combined_path = ROOT / "data" / "processed" / "GameSense_AI_Combined.csv"
+    combined = pd.read_csv(combined_path, dtype=str) if combined_path.is_file() else None
+    train = load_split(data_dir, "train", combined)
+    validation = load_split(data_dir, "validation", combined)
+    test = load_split(data_dir, "test", combined)
     print(f"Rows: train={len(train)}, validation={len(validation)}, test={len(test)}")
     print("The anonymous_reviews.csv corpus is not used.")
 
