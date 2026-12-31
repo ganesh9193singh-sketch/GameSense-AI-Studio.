@@ -18,6 +18,7 @@ reports/*.json
 data/raw/
 data/processed/*.csv
 *.csv
+!data/processed/GameSense_AI_Combined.csv
 *.xlsx
 
 # Local environment and editor files
