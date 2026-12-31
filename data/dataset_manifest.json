@@ -1,0 +1,11 @@
+{
+  "project": "GameSense AI",
+  "datasets": [
+    {"id":"combined_csv","name":"GameSense AI Combined CSV","path":"data/processed/GameSense_AI_Combined.csv","rows":95196,"role":"Unified dataset with source_dataset column","status":"included_in_repository_bundle"},
+    {"id":"train","name":"Training review partition","rows":7980,"role":"Training partition","status":"part_of_combined_csv"},
+    {"id":"validation","name":"Validation review partition","rows":1710,"role":"Validation partition","status":"part_of_combined_csv"},
+    {"id":"test","name":"Test review partition","rows":1710,"role":"Held-out test partition","status":"part_of_combined_csv"},
+    {"id":"anonymous","name":"Anonymous review corpus","rows":15000,"role":"Separate partition excluded from model training and evaluation","status":"part_of_combined_csv"},
+    {"id":"games","name":"PC games catalogue","rows":68796,"role":"Game catalogue metadata and ratings","status":"part_of_combined_csv"}
+  ]
+}
