@@ -63,6 +63,9 @@ def explain_prediction(model, text: str, limit: int = 8):
         contributions = {}
         for index in vector.nonzero()[1]:
             name = feature_names[index]
+            # Skip character n-grams so explanations show readable word features only.
+            if not name.startswith("tfidfvectorizer-2__"):
+                continue
             term = name.split("__", 1)[-1].strip()
             if len(term) < 3:
                 continue
