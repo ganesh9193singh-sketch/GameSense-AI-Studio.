@@ -1,0 +1,33 @@
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated ML artifacts
+models/*.joblib
+reports/*.json
+
+# Local datasets (keep source data outside Git)
+data/raw/
+data/processed/*.csv
+*.csv
+*.xlsx
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+*.code-workspace
+
+# Deployment-local metadata
+frontend/.vercel/
