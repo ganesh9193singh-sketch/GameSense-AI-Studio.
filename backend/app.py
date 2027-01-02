@@ -158,4 +158,3 @@ def analyze_sentiment(payload: ReviewRequest):
             if len(review.split()) < 3 else None
         ),
     }
-}
