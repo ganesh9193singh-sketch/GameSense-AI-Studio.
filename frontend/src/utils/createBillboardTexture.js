@@ -1,0 +1,80 @@
+import { CanvasTexture, SRGBColorSpace } from 'three';
+
+export function createBillboardTexture(
+  e = '#f5c451',
+  t = '#5eead4',
+  n = 'INTELLIGENT GAMING',
+) {
+  let r = 1024;
+  let i = document.createElement('canvas');
+  i.width = r;
+  i.height = 512;
+  let a = i.getContext('2d');
+  let o = a.createLinearGradient(0, 0, r, 512);
+  o.addColorStop(0, '#0a0b10');
+  o.addColorStop(0.5, '#12141e');
+  o.addColorStop(1, '#08090d');
+  a.fillStyle = o;
+  a.fillRect(0, 0, r, 512);
+  let s = a.createRadialGradient(180, 120, 10, 180, 120, 320);
+  s.addColorStop(0, 'rgba(245, 196, 81, 0.22)');
+  s.addColorStop(1, 'rgba(245, 196, 81, 0)');
+  a.fillStyle = s;
+  a.fillRect(0, 0, r, 512);
+  let c = a.createRadialGradient(860, 400, 10, 860, 400, 300);
+  c.addColorStop(0, 'rgba(94, 234, 212, 0.18)');
+  c.addColorStop(1, 'rgba(94, 234, 212, 0)');
+  a.fillStyle = c;
+  a.fillRect(0, 0, r, 512);
+  a.strokeStyle = 'rgba(245, 196, 81, 0.45)';
+  a.lineWidth = 4;
+  a.strokeRect(24, 24, 976, 464);
+  a.strokeStyle = t;
+  a.lineWidth = 6;
+  a.beginPath();
+  a.moveTo(24, 70);
+  a.lineTo(24, 24);
+  a.lineTo(70, 24);
+  a.stroke();
+  a.beginPath();
+  a.moveTo(954, 24);
+  a.lineTo(1e3, 24);
+  a.lineTo(1e3, 70);
+  a.stroke();
+  a.beginPath();
+  a.moveTo(24, 442);
+  a.lineTo(24, 488);
+  a.lineTo(70, 488);
+  a.stroke();
+  a.beginPath();
+  a.moveTo(954, 488);
+  a.lineTo(1e3, 488);
+  a.lineTo(1e3, 442);
+  a.stroke();
+  a.textAlign = 'center';
+  a.font = '600 22px "JetBrains Mono", monospace';
+  a.fillStyle = t;
+  a.fillText(n, r / 2, 122);
+  a.font = '800 112px "Syne", "Space Grotesk", sans-serif';
+  a.fillStyle = 'rgba(245, 196, 81, 0.25)';
+  a.fillText('GameSense', 517, 258);
+  a.fillStyle = '#f4f2ec';
+  a.fillText('GameSense', r / 2, 252);
+  a.font = '800 94px "Syne", "Space Grotesk", sans-serif';
+  a.fillStyle = 'rgba(0, 0, 0, 0.55)';
+  a.fillText('AI STUDIO', 516, 360);
+  let l = a.createLinearGradient(220, 290, 804, 370);
+  l.addColorStop(0, '#ffd97d');
+  l.addColorStop(0.5, e);
+  l.addColorStop(1, '#5eead4');
+  a.fillStyle = l;
+  a.fillText('AI STUDIO', r / 2, 355);
+  a.fillStyle = 'rgba(244, 242, 236, 0.55)';
+  a.font = '500 20px "JetBrains Mono", monospace';
+  a.fillText('68,796 PC GAMES  •  91.6% TEST ACC', r / 2, 434);
+  let u = new CanvasTexture(i);
+  u.colorSpace = SRGBColorSpace;
+  u.anisotropy = 4;
+  u.needsUpdate = true;
+  return u;
+}

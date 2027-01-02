@@ -28,3 +28,7 @@ npm run preview
 - `/about` — About
 
 The Review Analyzer currently uses `src/utils/sentimentDemo.js`. It is not connected to the FastAPI backend yet.
+
+## About this source code
+
+The original `src` folder was lost. This version was reconstructed from the production build, so component and file names are new and many local variable names are still short. All eight pages were compared with the production build.

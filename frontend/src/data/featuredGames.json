@@ -1,0 +1,1000 @@
+[
+ {
+  "id": 13166,
+  "name": "The Witcher 3: Wild Hunt - Blood and Wine",
+  "genres": [
+   "RPG"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4",
+   "Xbox One",
+   "Switch"
+  ],
+  "summary": "Blood and Wine is the second major expansion to The Witcher 3 Wild Hunt  The players will accompany Geralt of Rivia to the region of Toussaint one of the few places in the Witcher universe which has remained largely untouched by the war The calm laidback at...",
+  "rating": 96.4,
+  "mainHours": 15.2,
+  "extraHours": 28.2,
+  "completionistHours": 40.6,
+  "reviewScore": 94,
+  "reviewCount": 755
+ },
+ {
+  "id": 1942,
+  "name": "The Witcher 3: Wild Hunt",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4",
+   "Xbox One",
+   "Switch"
+  ],
+  "summary": "RPG and sequel to The Witcher 2 2011 The Witcher 3 follows witcher Geralt of Rivia as he seeks out his former lover and his young subject while intermingling with the political workings of the wartorn Northern Kingdoms Geralt has to fight monsters and deal...",
+  "rating": 94.4,
+  "mainHours": 51.4,
+  "extraHours": 103.3,
+  "completionistHours": 173.7,
+  "reviewScore": 94,
+  "reviewCount": 4769
+ },
+ {
+  "id": 191479,
+  "name": "Metal Slug 3",
+  "genres": [
+   "Shooter",
+   "Arcade"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "Android"
+  ],
+  "summary": "Metal Slug 3 is a run and gun video game for the NeoGeo consolearcade platform created by SNK  It was released on the PlayStation 2 in Japan and Europe and on the Xbox in North America  Both of these ports feature two extra miniscenarios once you complete i...",
+  "rating": 98,
+  "mainHours": 1.5,
+  "extraHours": 2.6,
+  "completionistHours": 4.6,
+  "reviewScore": 77,
+  "reviewCount": 396
+ },
+ {
+  "id": 14593,
+  "name": "Hollow Knight",
+  "genres": [
+   "Platform",
+   "Adventure",
+   "Indie"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "macOS",
+   "Switch"
+  ],
+  "summary": "A 2D metroidvania with an emphasis on close combat and exploration in which the player enters the onceprosperous nowbleak insect kingdom of Hallownest travels through its various districts meets friendly inhabitants fights hostile ones and uncovers the king...",
+  "rating": 92.7,
+  "mainHours": 26.9,
+  "extraHours": 41.4,
+  "completionistHours": 62.4,
+  "reviewScore": 91,
+  "reviewCount": 3532
+ },
+ {
+  "id": 7194,
+  "name": "Steins;Gate",
+  "genres": [
+   "Adventure",
+   "Visual Novel"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "Android"
+  ],
+  "summary": "SteinsGate is a Japanese visual novel developed by 5pb and Nitroplus It is the second game in the Science Adventure series following ChaosHead The game is described by the development team as a hypothetical science ADV and explores time and time travel in 2...",
+  "rating": 96.6,
+  "mainHours": 26.1,
+  "extraHours": 34.5,
+  "completionistHours": 41.1,
+  "reviewScore": 90,
+  "reviewCount": 404
+ },
+ {
+  "id": 72,
+  "name": "Portal 2",
+  "genres": [
+   "Shooter",
+   "Platform",
+   "Puzzle"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "Sequel to the acclaimed Portal 2007 Portal 2 pits the protagonist of the original game Chell and her new robot friend Wheatley against more puzzles conceived by GLaDOS an AI with the sole purpose of testing the Portal Guns mechanics and taking revenge on Ch...",
+  "rating": 91.8,
+  "mainHours": 8.6,
+  "extraHours": 13.7,
+  "completionistHours": 21.5,
+  "reviewScore": 91,
+  "reviewCount": 5466
+ },
+ {
+  "id": 12503,
+  "name": "The Witcher 3: Wild Hunt - Hearts of Stone",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4",
+   "Xbox One",
+   "Switch"
+  ],
+  "summary": "Step again into the shoes of Geralt of Rivia a professional monster slayer this time hired to defeat a ruthless bandit captain Olgierd von Everec a man who possesses the power of immortality This expansion to The Witcher 3 Wild Hunt packs over 10 hours of n...",
+  "rating": 93.2,
+  "mainHours": 9.9,
+  "extraHours": 14.1,
+  "completionistHours": 18.1,
+  "reviewScore": 90,
+  "reviewCount": 856
+ },
+ {
+  "id": 11208,
+  "name": "NieR: Automata",
+  "genres": [
+   "RPG",
+   "Hack & Slash"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4"
+  ],
+  "summary": "NieR Automata tells the story of androids 2B 9S and A2 and their battle to reclaim the machinedriven dystopia overrun by powerful machines",
+  "rating": 91.5,
+  "mainHours": 21.3,
+  "extraHours": 37.4,
+  "completionistHours": 61.4,
+  "reviewScore": 88,
+  "reviewCount": 3592
+ },
+ {
+  "id": 74,
+  "name": "Mass Effect 2",
+  "genres": [
+   "Shooter",
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "Are you prepared to lose everything to save the galaxy Youll need to be Commander Shephard Its time to bring together your greatest allies and recruit the galaxys fighting elite to continue the resistance against the invading Reapers So steel yourself becau...",
+  "rating": 91.4,
+  "mainHours": 24.4,
+  "extraHours": 35.5,
+  "completionistHours": 50,
+  "reviewScore": 90,
+  "reviewCount": 3031
+ },
+ {
+  "id": 21892,
+  "name": "Fallout 3: Game of the Year Edition",
+  "genres": [
+   "Shooter",
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "Prepare for the Future with Fallout 3 Game of the Year Edition experience the most acclaimed game of 2008 like never before Create a character of your choosing and descend into an aweinspiring postapocalyptic world where every minute is a fight for survival",
+  "rating": 92,
+  "mainHours": 26.9,
+  "extraHours": 60.7,
+  "completionistHours": 107,
+  "reviewScore": 82,
+  "reviewCount": 1048
+ },
+ {
+  "id": 165206,
+  "name": "Doom",
+  "genres": [
+   "Shooter"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4",
+   "Xbox One",
+   "Switch"
+  ],
+  "summary": "Doom Classic is a scifi firstperson shooter game developed by id Software and Nerve Software and published by Bethesda Softworks It is an updated version of the original 1993 Doom that uses the Unity engine as a shell for the id Tech 1 engine  This game as...",
+  "rating": 90.9,
+  "mainHours": 11.7,
+  "extraHours": 16.4,
+  "completionistHours": 26.9,
+  "reviewScore": 84,
+  "reviewCount": 3931
+ },
+ {
+  "id": 233,
+  "name": "Half-Life 2",
+  "genres": [
+   "Shooter"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "1998 HALFLIFE sends a shock through the game industry with its combination of pounding action and continuous immersive storytelling  NOW By taking the suspense challenge and visceral charge of the original and adding startling new realism and responsiveness...",
+  "rating": 90.8,
+  "mainHours": 13,
+  "extraHours": 15.5,
+  "completionistHours": 19.5,
+  "reviewScore": 88,
+  "reviewCount": 2745
+ },
+ {
+  "id": 375,
+  "name": "Metal Gear Solid",
+  "genres": [
+   "Puzzle",
+   "Tactical",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Switch",
+   "PS5"
+  ],
+  "summary": "Metal Gear Solid is a stealth game created by Hideo Kojima which follows the MSX2 video games Metal Gear and Metal Gear 2 Solid Snake Despite a transition to 3D Metal Gear Solids gameplay remains similar to his predecessors The game utilizes a traditional t...",
+  "rating": 90.7,
+  "mainHours": 11.4,
+  "extraHours": 12.8,
+  "completionistHours": 16.3,
+  "reviewScore": 89,
+  "reviewCount": 1682
+ },
+ {
+  "id": 732,
+  "name": "Grand Theft Auto: San Andreas",
+  "genres": [
+   "Shooter",
+   "Racing",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "macOS"
+  ],
+  "summary": "Returning after his mothers murder to the semifictional city of Los Santos based on Los Angeles Carl Johnson a former gang banger must take back the streets for his family and friends by gaining respect and once again gaining control over the streets Howeve...",
+  "rating": 90.6,
+  "mainHours": 30.4,
+  "extraHours": 45.6,
+  "completionistHours": 76.9,
+  "reviewScore": 87,
+  "reviewCount": 1885
+ },
+ {
+  "id": 116,
+  "name": "Star Wars: Knights of the Old Republic",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "macOS",
+   "Android",
+   "iOS"
+  ],
+  "summary": "Choose Your Path Set 4000 years before the Galactic Empire you are the last hope for the Jedi Order and the Republic  can you master the ways of the Force to become their savior Or will you fall to the dark side and achieve ultimate power Hero villain peace...",
+  "rating": 90.8,
+  "mainHours": 29.2,
+  "extraHours": 36.1,
+  "completionistHours": 47.8,
+  "reviewScore": 88,
+  "reviewCount": 1131
+ },
+ {
+  "id": 221998,
+  "name": "Kingdom Hearts II Final Mix",
+  "genres": [
+   "Shooter",
+   "Platform",
+   "RPG"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "PS4",
+   "Xbox One"
+  ],
+  "summary": "An HD remaster of Kingdom Hearts II Final Mix which was originally exclusive to Japan It was released globally for the first time as part of the collection Kingdom Hearts HD 25 ReMIX",
+  "rating": 93.1,
+  "mainHours": 29.6,
+  "extraHours": 40.1,
+  "completionistHours": 68.5,
+  "reviewScore": 90,
+  "reviewCount": 545
+ },
+ {
+  "id": 1020,
+  "name": "Grand Theft Auto V",
+  "genres": [
+   "Shooter",
+   "Racing",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "PS4"
+  ],
+  "summary": "Grand Theft Auto V is a vast open world game set in Los Santos a sprawling sunsoaked metropolis struggling to stay afloat in an era of economic uncertainty and cheap reality TV The game blends storytelling and gameplay in new ways as players repeatedly jump...",
+  "rating": 89.9,
+  "mainHours": 31.7,
+  "extraHours": 49.7,
+  "completionistHours": 82.8,
+  "reviewScore": 87,
+  "reviewCount": 5528
+ },
+ {
+  "id": 88970,
+  "name": "Final Fantasy IX",
+  "genres": [
+   "RPG",
+   "Turn-Based",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "Android",
+   "iOS"
+  ],
+  "summary": "Along with the graphic improvements this version of Final Fantasy IX also includes the usual set of new features to be found on Final Fantasy ports with a suite of achievements available to unlock as well as seven game boosters which include a highspeed mod...",
+  "rating": 89.7,
+  "mainHours": 38.5,
+  "extraHours": 52.7,
+  "completionistHours": 83.3,
+  "reviewScore": 89,
+  "reviewCount": 1378
+ },
+ {
+  "id": 21040,
+  "name": "Dark Souls: Prepare to Die Edition",
+  "genres": [
+   "RPG",
+   "Hack & Slash",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "Dark Souls will be the most deeply challenging game you play this year Can you live through a million deaths and earn your legacy  Dark Souls Prepare to Die Edition is the PC release as well as the PS3 and Xbox 360 rerelease of Dark Souls including the Arto...",
+  "rating": 89.7,
+  "mainHours": 45.8,
+  "extraHours": 62.9,
+  "completionistHours": 103.7,
+  "reviewScore": 91,
+  "reviewCount": 1084
+ },
+ {
+  "id": 221285,
+  "name": "Phoenix Wright: Ace Attorney",
+  "genres": [
+   "Point-and-click",
+   "Puzzle",
+   "Visual Novel"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "Android",
+   "iOS",
+   "PS4"
+  ],
+  "summary": "A remaster of the original Phoenix Wright Ace Attorney released exclusively as part of the Phoenix Wright Ace Attorney Trilogy bundle",
+  "rating": 89.7,
+  "mainHours": 18.2,
+  "extraHours": 22.3,
+  "completionistHours": 23.3,
+  "reviewScore": 84,
+  "reviewCount": 1059
+ },
+ {
+  "id": 231,
+  "name": "Half-Life",
+  "genres": [
+   "Shooter",
+   "Puzzle",
+   "Adventure"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "macOS"
+  ],
+  "summary": "Dr Gordon Freeman doesnt speak but hes got a helluva story to tell This firstperson rollercoaster initiated a new era in the history of action games by combining engrossing gameplay upgraded graphics ingenious level design and a revolutionary story that may...",
+  "rating": 88.9,
+  "mainHours": 12.1,
+  "extraHours": 14,
+  "completionistHours": 15.3,
+  "reviewScore": 84,
+  "reviewCount": 1935
+ },
+ {
+  "id": 6739,
+  "name": "Black Mesa",
+  "genres": [
+   "Shooter",
+   "Platform",
+   "Adventure"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)"
+  ],
+  "summary": "Black Mesa is a reenvisioning of Valve Softwares classic science fiction first person shooter HalfLife Powered by Source Engine You will revisit the inaugural role of Gordon Freeman and his memorable journey through the Black Mesa Research Facility Expect d...",
+  "rating": 89.9,
+  "mainHours": 14.9,
+  "extraHours": 17.9,
+  "completionistHours": 23.2,
+  "reviewScore": 83,
+  "reviewCount": 947
+ },
+ {
+  "id": 145191,
+  "name": "Resident Evil 4",
+  "genres": [
+   "Shooter"
+  ],
+  "platforms": [
+   "PC (Windows)"
+  ],
+  "summary": "Despite earlier rumors of a downgraded port due to the PlayStation 2s hardware limitations this port of Resident Evil 4 have been generally favorable Almost all the GameCubes realtime cut scenes were converted into movie files in order to maintain a better...",
+  "rating": 89,
+  "mainHours": 16.1,
+  "extraHours": 20.6,
+  "completionistHours": 58.5,
+  "reviewScore": 92,
+  "reviewCount": 1192
+ },
+ {
+  "id": 11156,
+  "name": "Horizon Zero Dawn",
+  "genres": [
+   "Shooter",
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4"
+  ],
+  "summary": "Welcome to a vibrant world rich with the beauty of nature  but inhabited by aweinspiring highly advanced machines As a young machine hunter named Aloy you must unravel the mysteries of this world and find your own destiny",
+  "rating": 88.5,
+  "mainHours": 22.6,
+  "extraHours": 43.7,
+  "completionistHours": 60.9,
+  "reviewScore": 86,
+  "reviewCount": 1937
+ },
+ {
+  "id": 207021,
+  "name": "Final Fantasy VII",
+  "genres": [
+   "RPG",
+   "Turn-Based",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)"
+  ],
+  "summary": "The PC version of Final Fantasy is based on an unfinished build of the japanese version and therefore contains the same bugs It featured a midi soundtrack and the FMV were in lower resolutions",
+  "rating": 88.4,
+  "mainHours": 36.4,
+  "extraHours": 49.9,
+  "completionistHours": 82.1,
+  "reviewScore": 89,
+  "reviewCount": 2489
+ },
+ {
+  "id": 472,
+  "name": "The Elder Scrolls V: Skyrim",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "Skyrim reimagines and revolutionizes the openworld fantasy epic bringing to life a complete virtual world open for you to explore any way you choose Play any type of character you can imagine and do whatever you want the legendary freedom of choice storytel...",
+  "rating": 87.8,
+  "mainHours": 34.3,
+  "extraHours": 109,
+  "completionistHours": 231.6,
+  "reviewScore": 86,
+  "reviewCount": 3198
+ },
+ {
+  "id": 11397,
+  "name": "Yakuza 0",
+  "genres": [
+   "RPG",
+   "Simulator",
+   "Hack & Slash"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "PS4",
+   "Xbox One"
+  ],
+  "summary": "The glitz glamour and unbridled decadence of the 80s are back Yakuza 0 is a prequel set in 1988 to the Yakuza series taking place before the first game Fight like hell through Tokyo and Osaka with protagonist Kazuma Kiryu and series regular Goro Majima Play...",
+  "rating": 87.7,
+  "mainHours": 31.4,
+  "extraHours": 64.4,
+  "completionistHours": 141.5,
+  "reviewScore": 90,
+  "reviewCount": 2434
+ },
+ {
+  "id": 733,
+  "name": "Grand Theft Auto: Vice City",
+  "genres": [
+   "Shooter",
+   "Racing",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "macOS"
+  ],
+  "summary": "In the year 1986 Tommy Vercetti is heavily indebted to his mafia superiors after a drug deal gone awry but his dreams of taking over Vice City based on Miami push him down a different path Featuring a wide variety of vehicles and weapons radio stations play...",
+  "rating": 87.7,
+  "mainHours": 17.8,
+  "extraHours": 25.6,
+  "completionistHours": 40.5,
+  "reviewScore": 84,
+  "reviewCount": 1452
+ },
+ {
+  "id": 9740,
+  "name": "Deus Ex: Human Revolution - Director's Cut",
+  "genres": [
+   "Shooter",
+   "Puzzle",
+   "RPG"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "macOS"
+  ],
+  "summary": "Deus Ex Human Revolution  Directors Cut features approximately 8 hours of directors commentaries and a 45 minute Making Of video It also features an improved visual engine and a complete overhaul of the boss battles  Deus Ex Human Revolution  Directors Cut...",
+  "rating": 89.2,
+  "mainHours": 23.2,
+  "extraHours": 31.3,
+  "completionistHours": 45.6,
+  "reviewScore": 83,
+  "reviewCount": 843
+ },
+ {
+  "id": 247,
+  "name": "Half-Life 2: Episode Two",
+  "genres": [
+   "Shooter",
+   "Puzzle"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "The second episodic sequel to one of the most influential firstperson shooters of its time HalfLife 2",
+  "rating": 87.6,
+  "mainHours": 5.1,
+  "extraHours": 6.1,
+  "completionistHours": 8.8,
+  "reviewScore": 86,
+  "reviewCount": 1554
+ },
+ {
+  "id": 19564,
+  "name": "Death Stranding",
+  "genres": [
+   "Shooter",
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4"
+  ],
+  "summary": "From legendary game creator Hideo Kojima comes an allnew genredefying open world action adventure starring Norman Reedus Mads Mikkelsen Léa Seydoux and Lindsay Wagner  In the near future mysterious explosions have rocked the globe setting off a series of su...",
+  "rating": 87.3,
+  "mainHours": 40.5,
+  "extraHours": 60,
+  "completionistHours": 113,
+  "reviewScore": 85,
+  "reviewCount": 1818
+ },
+ {
+  "id": 12579,
+  "name": "Danganronpa V3: Killing Harmony",
+  "genres": [
+   "Point-and-click",
+   "Adventure",
+   "Visual Novel"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "iOS",
+   "PS4"
+  ],
+  "summary": "Welcome to a new world of Danganronpa and prepare yourself for the biggest most exhilarating episode yet Set in a psychocool environment a new cast of 16 characters find themselves kidnapped and imprisoned in a school Inside some will kill some will die and...",
+  "rating": 89.1,
+  "mainHours": 39.4,
+  "extraHours": 51.7,
+  "completionistHours": 95.6,
+  "reviewScore": 83,
+  "reviewCount": 759
+ },
+ {
+  "id": 26226,
+  "name": "Celeste",
+  "genres": [
+   "Platform",
+   "Adventure",
+   "Indie"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "macOS",
+   "PS4"
+  ],
+  "summary": "Help Madeline survive her inner demons on her journey to the top of Celeste Mountain in this supertight platformer from the creators of TowerFall Brave hundreds of handcrafted challenges uncover devious secrets and piece together the mystery of the mountain",
+  "rating": 87.2,
+  "mainHours": 8.3,
+  "extraHours": 14,
+  "completionistHours": 37.3,
+  "reviewScore": 88,
+  "reviewCount": 3093
+ },
+ {
+  "id": 11133,
+  "name": "Dark Souls III",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4",
+   "Xbox One"
+  ],
+  "summary": "Dark Souls continues to push the boundaries with the latest ambitious chapter in the criticallyacclaimed and genredefining series Prepare yourself and embrace the darkness",
+  "rating": 87.2,
+  "mainHours": 31.8,
+  "extraHours": 48.2,
+  "completionistHours": 98.8,
+  "reviewScore": 90,
+  "reviewCount": 2929
+ },
+ {
+  "id": 501,
+  "name": "Batman: Arkham City",
+  "genres": [
+   "Hack & Slash",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "Switch"
+  ],
+  "summary": "After the events of Batman Arkham Asylum 2009 a section of the city of Gotham has been turned into a prison designed to keep the scum of the city away from the people Bruce Wayne protests this prison but is shortly kidnapped by the despicable Hugo Strange t...",
+  "rating": 87.1,
+  "mainHours": 12.4,
+  "extraHours": 21.5,
+  "completionistHours": 45.3,
+  "reviewScore": 86,
+  "reviewCount": 1602
+ },
+ {
+  "id": 127,
+  "name": "Assassin's Creed II",
+  "genres": [
+   "Platform",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "macOS"
+  ],
+  "summary": "Discover an intriguing and epic story of power revenge and conspiracy set during a pivotal moment in history the Italian Renaissance Experience the freedom and immersion of an all new open world and mission structure with settings such as the rooftops and c...",
+  "rating": 87.1,
+  "mainHours": 19.2,
+  "extraHours": 26.2,
+  "completionistHours": 35.1,
+  "reviewScore": 83,
+  "reviewCount": 3760
+ },
+ {
+  "id": 19457,
+  "name": "The Elder Scrolls V: Skyrim - Special Edition",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4",
+   "Xbox One",
+   "PS5"
+  ],
+  "summary": "Skyrim special edition is a remaster of the classic from 2011 Now with upgraded visuals Skyrim reimagines and revolutionises the openworld fantasy epic bringing to life a complete virtual world open for you to explore any way you choose",
+  "rating": 87.1,
+  "mainHours": 25.8,
+  "extraHours": 114.5,
+  "completionistHours": 207.3,
+  "reviewScore": 87,
+  "reviewCount": 1485
+ },
+ {
+  "id": 16,
+  "name": "Fallout: New Vegas",
+  "genres": [
+   "Shooter",
+   "RPG"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "In this firstperson Western RPG the player takes on the role of Courier 6 barely surviving after being robbed of their cargo shot and put into a shallow grave by a New Vegas mob boss The Courier sets out to track down their robbers and retrieve their cargo...",
+  "rating": 87,
+  "mainHours": 27.4,
+  "extraHours": 59.9,
+  "completionistHours": 131.6,
+  "reviewScore": 87,
+  "reviewCount": 2027
+ },
+ {
+  "id": 2155,
+  "name": "Dark Souls",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "An action RPG and spiritual sequel to Demons Souls in which the player embodies the Chosen Undead who is tasked with fulfilling an ancient prophecy by ringing the Bells of Awakening in the dark fantasy setting of Lordran an open world with intricate areas f...",
+  "rating": 87.4,
+  "mainHours": 41.7,
+  "extraHours": 60.1,
+  "completionistHours": 105.6,
+  "reviewScore": 92,
+  "reviewCount": 1173
+ },
+ {
+  "id": 71,
+  "name": "Portal",
+  "genres": [
+   "Shooter",
+   "Platform",
+   "Puzzle"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "Waking up in a seemingly empty laboratory the player is made to complete various physicsbased puzzle challenges through numerous test chambers in order to test out the new Aperture Science Handheld Portal Device without an explanation as to how why or by whom",
+  "rating": 86.9,
+  "mainHours": 3.1,
+  "extraHours": 5.2,
+  "completionistHours": 9.8,
+  "reviewScore": 86,
+  "reviewCount": 5722
+ },
+ {
+  "id": 38,
+  "name": "Dead Space 2",
+  "genres": [
+   "Shooter",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "Three years after the Necromorph infestation aboard the USS Ishimura Isaac Clarke awakens from a coma confused disoriented and on a space station called The Sprawl Just as his health begins to improve The Sprawl is overrun with even more advanced forms of t...",
+  "rating": 86.9,
+  "mainHours": 9.1,
+  "extraHours": 11.5,
+  "completionistHours": 16.4,
+  "reviewScore": 84,
+  "reviewCount": 1435
+ },
+ {
+  "id": 20,
+  "name": "BioShock",
+  "genres": [
+   "Shooter",
+   "Puzzle",
+   "RPG"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "macOS"
+  ],
+  "summary": "BioShock is a horrorthemed firstperson shooter set in a steampunk underwater dystopia The player is urged to turn everything into a weapon biologically modifying their own body with Plasmids hacking devices and systems upgrading their weapons crafting new a...",
+  "rating": 86.8,
+  "mainHours": 12.1,
+  "extraHours": 15.6,
+  "completionistHours": 22.7,
+  "reviewScore": 85,
+  "reviewCount": 4864
+ },
+ {
+  "id": 17000,
+  "name": "Stardew Valley",
+  "genres": [
+   "RPG",
+   "Simulator",
+   "Strategy"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "macOS",
+   "Android"
+  ],
+  "summary": "Stardew Valley is an openended countrylife RPG Youve inherited your grandfathers old farm plot in Stardew Valley Armed with handmedown tools and a few coins you set out to begin your new life Can you learn to live off the land and turn these overgrown field...",
+  "rating": 86.7,
+  "mainHours": 52.6,
+  "extraHours": 90.1,
+  "completionistHours": 159.4,
+  "reviewScore": 88,
+  "reviewCount": 1760
+ },
+ {
+  "id": 27304,
+  "name": "Ys VIII: Lacrimosa of Dana",
+  "genres": [
+   "RPG",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS4",
+   "Switch",
+   "PS5"
+  ],
+  "summary": "Ys returns with a brand new adventure for the first time in 8 years Adol awakens shipwrecked and stranded on a cursed island There he and the other shipwrecked passengers he rescues form a village to challenge fearsome beasts and mysterious ruins on the iso...",
+  "rating": 89.8,
+  "mainHours": 37.3,
+  "extraHours": 50.6,
+  "completionistHours": 69.4,
+  "reviewScore": 86,
+  "reviewCount": 541
+ },
+ {
+  "id": 12517,
+  "name": "Undertale",
+  "genres": [
+   "RPG",
+   "Turn-Based",
+   "Adventure"
+  ],
+  "platforms": [
+   "Linux",
+   "PC (Windows)",
+   "macOS",
+   "PS4"
+  ],
+  "summary": "A small child falls into the Underground where monsters have long been banished by humans and are hunting every human that they find The player controls the child as they try to make it back to the Surface through hostile environments all the while engaging...",
+  "rating": 86.6,
+  "mainHours": 6.8,
+  "extraHours": 11,
+  "completionistHours": 20.7,
+  "reviewScore": 86,
+  "reviewCount": 3256
+ },
+ {
+  "id": 73,
+  "name": "Mass Effect",
+  "genres": [
+   "Shooter",
+   "RPG"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360"
+  ],
+  "summary": "What starts as a routine mission to an agrarian outpost quickly becomes the opening salvo in an epic war As the newly appointed Executive Officer of the SSV Normandy youll assemble and lead an elite squad of heroes into battle after heartpounding battle Eac...",
+  "rating": 86.4,
+  "mainHours": 17,
+  "extraHours": 27.7,
+  "completionistHours": 42.8,
+  "reviewScore": 84,
+  "reviewCount": 3365
+ },
+ {
+  "id": 76,
+  "name": "Dragon Age: Origins",
+  "genres": [
+   "RPG"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "PS3",
+   "Xbox 360",
+   "macOS"
+  ],
+  "summary": "Dragon Age Origins is a thirdperson roleplaying game described as a spiritual successor to Baldurs Gate and Neverwinter Nights franchises Players create their own character by customizing gender and appearance as well as choosing a race and class Combat is...",
+  "rating": 86.6,
+  "mainHours": 40.3,
+  "extraHours": 58.5,
+  "completionistHours": 87,
+  "reviewScore": 86,
+  "reviewCount": 1258
+ },
+ {
+  "id": 1348,
+  "name": "Ghost Trick: Phantom Detective",
+  "genres": [
+   "Puzzle",
+   "Adventure"
+  ],
+  "platforms": [
+   "PC (Windows)",
+   "iOS"
+  ],
+  "summary": "Ghost Trick Phantom Detective is a puzzleadventure game for the Nintendo DS and iOS It was developed mainly by Shu Takumi the man behind the Ace Attorney Series Games story centers on the protagonist Sissel and his ghosts struggle to discover who he was whe...",
+  "rating": 89.9,
+  "mainHours": 12.1,
+  "extraHours": 12.4,
+  "completionistHours": 12.7,
+  "reviewScore": 88,
+  "reviewCount": 484
+ }
+]
